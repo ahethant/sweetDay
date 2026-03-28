@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD sweetHeart 🎉</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:radial-gradient(circle,#556ab5,#242e65);
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+.dark{
+  background:#111;
+  color:#fff;
+}
+
+h1{margin-top:60px;font-size:2rem}
+.cake{font-size:60px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-15px)}}
+
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:30px;height:45px;border-radius:50%;
+  animation:float 6s linear;
+}
+@keyframes float{to{transform:translateY(-120vh)}}
+
+.confetti{
+  position:absolute;width:8px;height:8px;top:0;
+  animation:fall 4s linear forwards;
+}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg)}}
+
+.firework{
+  position:absolute;
+  width:4px;height:4px;border-radius:50%;
+}
+
+.gallery{display:flex;justify-content:center;gap:10px;margin-top:15px;flex-wrap: wrap;}
+.gallery img{width:150px;height:150px;border-radius:10px;object-fit:cover}
+
+.btn{margin:10px;padding:10px 20px;border-radius:25px;border:none;
+  background:linear-gradient(#ffffff, #6d6d6d);
+  color:#242e65;cursor:pointer; font-weight: 800;}
+
+.popup{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:white;color:black;padding:20px;border-radius:15px;display:none;
+}
+.date_btn{
+   margin:10px;
+   width: 150px;
+  padding:10px 20px;
+  border-radius:5px;
+  border: 2px;
+  background:linear-gradient(#ffffff, #6d6d6d);
+  color:#242e65;
+  font-weight: 800;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1 id="message"></h1>
+<div class="cake">🎂</div>
+
+<button class="btn" onclick="celebrate(), showPopup()">💌 My wish 🎉</button>
+<button class="date_btn">March 29th</button>
+<!-- <button onclick="showPopup()">💌 My wish</button> -->
+
+<div class="gallery">
+  <img src="s1.jpg">
+  <img src="s5.jpg">
+  <img src="s3.jpg">
+</div>
+
+<div class="popup" id="popup">🎉 <p></p>ယခု ၂၁နှစ်ပြည့်မှစပြီး စိတ်၏ချမ်းသာခြင်း ကိုယ်၏ကျန်းမာခြင်းနဲ့ ပြည့်စုံပြီး ကိုယ်ဖြစ်ချင်သောဆန္ဒများ လွယ်လွယ်ကူကူနဲ့ ရနိုင်၊ ရောက်နိုင်ပါစေ။ အမြဲ ပျော်ရွှင်ချမ်းမြေ့သာယာသော ဘဝလေးကို ပိုင်ဆိုင်နိုင်ပါစေ ကလေးလေး။</p>
+   <p></p> Happy Birthday, my girl. I hope your day is full of happiness, love, and beautiful moments.
+I hope all your dreams come true. You deserve everything good in this world. Thank you for being in my life.... </p>💖</div>
+
+<audio id="music" src="HBD.mp3"></audio>
+
+<script>
+// TYPEWRITER
+const text="🎉 Happy Birthday Sweet Lay! 💖";
+let i=0;
+function type(){
+  if(i<text.length){
+    message.innerHTML+=text[i++];
+    setTimeout(type,50);
+  }
+}
+type();
+
+function createBalloon(){
+  let b=document.createElement('div');
+  b.className='balloon';
+  b.style.left=Math.random()*innerWidth+'px';
+  b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),6000);
+}
+
+function createConfetti(){
+  let c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*innerWidth+'px';
+  c.style.background=`hsl(${Math.random()*360},70%,60%)`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),4000);
+}
+
+// FIXED FIREWORK
+function firework(x,y){
+  for(let i=0;i<20;i++){
+    let f=document.createElement('div');
+    f.className='firework';
+    f.style.background=`hsl(${Math.random()*360},70%,60%)`;
+    f.style.left=x+'px';
+    f.style.top=y+'px';
+
+    let angle=Math.random()*2*Math.PI;
+    let distance=100+Math.random()*50;
+
+    f.animate([
+      {transform:'translate(0,0)',opacity:1},
+      {transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}
+    ],{duration:800});
+
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),800);
+  }
+}
+
+function celebrate(){
+  music.play();
+
+  for(let i=0;i<40;i++) setTimeout(createBalloon,i*100);
+  for(let i=0;i<80;i++) setTimeout(createConfetti,i*40);
+
+  for(let i=0;i<10;i++){
+    setTimeout(()=>{
+      firework(Math.random()*innerWidth,Math.random()*innerHeight/2);
+    },i*300);
+  }
+}
+
+// CLICK FIREWORK
+onclick=(e)=>firework(e.clientX,e.clientY);
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+}
+
+function showPopup(){
+  popup.style.display='block';
+  setTimeout(()=>popup.style.display='none',20000);
+}
+
+setInterval(createBalloon,3000);
+</script>
+
+</body>
+</html>
